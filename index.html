@@ -730,6 +730,7 @@
         var GH_API = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO;
         var USER_NAMES = { idriss: "إدريس", dina: "دينا" };
         var LS_PREFIX = "idd.auth.";
+        var LS_SESSION = "idd.session.v1";
         var session = { user: null, token: null, branch: "main", memSha: null, authSha: null, memories: [] };
         var SEED_MEMORIES = [
           { id: "seed-first-talk", title: "أول مرة اتكلمنا", date: "2026-08-28", dateLabel: null, note: "البداية كلها كانت كلام — بس كان كلام مختلف، ومن يومها والحكاية ماشية.", photo: null, author: "both", createdAt: "2026-08-28T00:00:00.000Z" },
@@ -795,6 +796,27 @@
         }
         function writeLocalEntry(user, entry){
           try { localStorage.setItem(LS_PREFIX + user, JSON.stringify(entry)); } catch(e){}
+        }
+
+        /* ---------- persistent session (stays until manual sign-out) ---------- */
+        function savePersistedSession(){
+          try {
+            if (session.user && session.token){
+              localStorage.setItem(LS_SESSION, JSON.stringify({ user: session.user, token: session.token }));
+            }
+          } catch(e){}
+        }
+        function readPersistedSession(){
+          try {
+            var raw = localStorage.getItem(LS_SESSION);
+            if (!raw) return null;
+            var p = JSON.parse(raw);
+            if (p && (p.user === "idriss" || p.user === "dina") && typeof p.token === "string" && p.token) return p;
+          } catch(e){}
+          return null;
+        }
+        function clearPersistedSession(){
+          try { localStorage.removeItem(LS_SESSION); } catch(e){}
         }
 
         /* ---------- GitHub Contents API ---------- */
@@ -1044,6 +1066,7 @@
           updateWhoSubs();
         }
         function finishSignIn(){
+          savePersistedSession();
           return loadMemories().then(function(){
             renderMemories();
             setSyncNote("الذكريات متزامنة بين الموبايلين — آخر تحديث دلوقتي.");
@@ -1132,7 +1155,15 @@
         });
 
         document.getElementById("signOutBtn").addEventListener("click", function(){
+          clearPersistedSession();
           session.token = null; session.user = null; session.memories = [];
+          selectedUser = null;
+          document.querySelectorAll(".who-btn").forEach(function(b){
+            b.classList.remove("sel");
+            b.setAttribute("aria-pressed", "false");
+          });
+          setSetupMode(false);
+          showGateErr("");
           userBar.hidden = true;
           gate.classList.remove("hidden");
           document.body.classList.add("locked");
@@ -1149,6 +1180,44 @@
           });
         });
         updateWhoSubs();
+
+        /* ---------- restore saved session on open (no re-login needed) ---------- */
+        (function restoreSession(){
+          var saved = readPersistedSession();
+          if (!saved) return;
+          if (!window.crypto || !crypto.subtle) return;
+          selectedUser = saved.user;
+          session.user = saved.user;
+          session.token = saved.token;
+          document.querySelectorAll(".who-btn").forEach(function(b){
+            var sel = b.getAttribute("data-user") === saved.user;
+            b.classList.toggle("sel", sel);
+            b.setAttribute("aria-pressed", sel ? "true" : "false");
+          });
+          gateSubmit.disabled = true;
+          gateSubmit.textContent = "جاري فتح جلستكم المحفوظة…";
+          verifyRepo().then(function(){
+            return finishSignIn();
+          }).then(function(){
+            gateSubmit.disabled = false;
+            gateSubmit.textContent = setupMode ? "إعداد ودخول" : "دخول";
+          }, function(errR){
+            gateSubmit.disabled = false;
+            gateSubmit.textContent = setupMode ? "إعداد ودخول" : "دخول";
+            var m = errR && errR.message;
+            if (m === "token" || m === "repo"){
+              clearPersistedSession();
+              session.token = null; session.user = null;
+              showGateErr(gateError(errR));
+            } else {
+              /* keep the saved session on a transient network problem and open the site;
+                 memories can be refreshed once the connection is back */
+              renderMemories();
+              setSyncNote("داخلين بجلستكم المحفوظة — مش عارفين نحدّث الذكريات دلوقتي، جربوا «تحديث الذكريات» لما النت يرجع.");
+              enterSite();
+            }
+          });
+        })();
 
         /* ---------- add a memory (synced to GitHub) ---------- */
         var memSubmit = document.getElementById("memSubmit");
