@@ -365,13 +365,11 @@
         content:""; position:absolute; inset-inline:0; top:0; height:3px;
         background:linear-gradient(to left, transparent, var(--red-bright), var(--gold), var(--red-bright), transparent);
       }
-      .gate-kicker{ margin:0; color:var(--gold-soft); font-weight:500; font-size:.95rem; }
       .gate-names{
         font-family:"Aref Ruqaa", serif; font-weight:700;
         font-size:2.3rem; line-height:1.5; margin:.15rem 0 .1rem; color:#fff;
       }
       .gate-names span{ color:var(--red-soft); }
-      .gate-sub{ margin:0; color:var(--ink-dim); font-weight:300; font-size:.97rem; }
       .who-row{ display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin:1.3rem 0 .2rem; }
       .who-btn{
         font-family:inherit; font-size:1.15rem; font-weight:800;
@@ -382,13 +380,11 @@
         padding:.65rem .5rem .5rem;
         cursor:pointer;
       }
-      .who-btn small{ display:block; font-size:.72rem; font-weight:400; color:var(--ink-faint); margin-top:.05rem; }
       .who-btn.sel{
         color:#fff; border-color:var(--gold);
         background:linear-gradient(160deg, rgba(163,19,31,.55), rgba(122,1,1,.35));
         box-shadow:0 0 0 1px var(--gold);
       }
-      .who-btn.sel small{ color:var(--gold-soft); }
       .gate form{ text-align:start; margin-top:.4rem; }
       .gate .field{ margin-top:.8rem; }
       .gate-btn{ width:100%; justify-content:center; margin-top:1.1rem; }
@@ -398,17 +394,19 @@
         color:var(--gold-soft); font-family:inherit; font-size:.92rem; font-weight:500;
         text-decoration:underline; text-underline-offset:4px;
       }
-      .gate-note{ margin:.8rem 0 0; color:var(--ink-faint); font-size:.82rem; font-weight:300; }
       .gate .form-err{ text-align:center; }
       button[disabled]{ opacity:.55; cursor:wait; }
 
       /* ---------- USER BAR / SYNC ---------- */
       .user-bar{
-        display:flex; align-items:center; justify-content:flex-end; gap:.8rem; flex-wrap:wrap;
-        border:1px solid var(--card-line); border-radius:999px;
+        display:flex; align-items:center; justify-content:center; gap:.8rem; flex-wrap:wrap;
         padding:.35rem .5rem;
-        margin-top:1.6rem;
-        background:rgba(255,255,255,.02);
+        background:transparent;
+      }
+      .user-bar-bottom{
+        max-width:68rem;
+        margin:0 auto;
+        padding:0 1.25rem 2.8rem;
       }
       .mini-btn{
         font-family:inherit; font-size:.88rem; font-weight:700;
@@ -419,11 +417,6 @@
         padding:.3rem 1rem; cursor:pointer;
       }
       .mini-btn:active{ transform:scale(.97); }
-      .sync-row{
-        display:flex; align-items:center; justify-content:space-between; gap:.8rem; flex-wrap:wrap;
-        margin-bottom:1.1rem;
-      }
-      .sync-note{ margin:0; color:var(--ink-faint); font-size:.9rem; font-weight:300; }
       .m-meta{ display:flex; align-items:center; justify-content:space-between; gap:.6rem; flex-wrap:wrap; }
       .mem-author{
         font-size:.78rem; font-weight:700; color:var(--gold-soft);
@@ -447,12 +440,10 @@
     <!-- ===== SIGN-IN GATE ===== -->
     <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
       <div class="gate-card">
-        <p class="gate-kicker">مكان خاص باتنين بس</p>
         <h2 class="gate-names" id="gateTitle">إدريس <span>♥</span> دينا</h2>
-        <p class="gate-sub">اختاروا اسمكم وادخلوا بالباسورد بتاعكم — ذكرياتكم هنا بتتزامن بين موبايلاتكم.</p>
         <div class="who-row" role="group" aria-label="اختاروا الاسم">
-          <button type="button" class="who-btn" data-user="idriss" aria-pressed="false">إدريس<small id="whoSubIdriss"></small></button>
-          <button type="button" class="who-btn" data-user="dina" aria-pressed="false">دينا<small id="whoSubDina"></small></button>
+          <button type="button" class="who-btn" data-user="idriss" aria-pressed="false">إدريس</button>
+          <button type="button" class="who-btn" data-user="dina" aria-pressed="false">دينا</button>
         </div>
         <form id="gateForm" novalidate>
           <div class="field">
@@ -461,18 +452,17 @@
           </div>
           <div id="setupFields" hidden>
             <div class="field">
-              <label for="gPass2">تأكيد الباسورد (للحساب الجديد بس)</label>
+              <label for="gPass2">تأكيد الباسورد</label>
               <input id="gPass2" type="password" autocomplete="new-password" placeholder="اكتبوا الباسورد تاني" />
             </div>
             <div class="field">
-              <label for="gToken">توكن جيت هب (للإعداد أول مرة بس)</label>
+              <label for="gToken">توكن جيت هب</label>
               <input id="gToken" type="password" autocomplete="off" placeholder="github_pat_…" dir="ltr" />
             </div>
-            <p class="gate-note">توكن Fine-grained بصلاحية Contents (قراءة وكتابة) على ريبو Idriss-Dandon بس — بيتحفظ مشفّر بالباسورد بتاعكم، والباسورد نفسه مش بيتحفظ في أي حتة.</p>
           </div>
           <p class="form-err" id="gateErr"></p>
           <button class="add-btn gate-btn" type="submit" id="gateSubmit">دخول</button>
-          <button type="button" class="gate-alt" id="setupToggle">أول مرة على الموبايل ده؟ الإعداد بالتوكن</button>
+          <button type="button" class="gate-alt" id="setupToggle">أول مرة على الموبايل ده؟</button>
         </form>
       </div>
     </div>
@@ -498,11 +488,6 @@
     </header>
 
     <main class="wrap">
-
-      <!-- ===== USER BAR ===== -->
-      <div class="user-bar" id="userBar" hidden>
-        <button type="button" class="mini-btn" id="signOutBtn">تسجيل الخروج</button>
-      </div>
 
       <!-- ===== SINCE FIRST TALK ===== -->
       <section aria-labelledby="since-h">
@@ -589,11 +574,6 @@
           <div class="rule"></div>
         </div>
 
-        <div class="sync-row">
-          <p class="sync-note" id="syncNote">سجلوا الدخول عشان الذكريات تتزامن بين الموبايلين.</p>
-          <button type="button" class="mini-btn" id="refreshMemBtn">تحديث الذكريات</button>
-        </div>
-
         <div class="mem-grid" id="memGrid"></div>
 
         <form class="add-mem reveal" id="memForm" novalidate>
@@ -631,6 +611,11 @@
       <p class="names">إدريس <span>♥</span> دينا</p>
       <p>من أول كلام بينا — ٢٨ أغسطس ٢٠٢٦ — ولآخر العمر.</p>
     </footer>
+
+    <!-- ===== SIGN OUT (bottom of page) ===== -->
+    <div class="user-bar user-bar-bottom" id="userBar" hidden>
+      <button type="button" class="mini-btn" id="signOutBtn">تسجيل الخروج</button>
+    </div>
 
     <script>
       (function(){
@@ -732,10 +717,7 @@
         var LS_PREFIX = "idd.auth.";
         var LS_SESSION = "idd.session.v1";
         var session = { user: null, token: null, branch: "main", memSha: null, authSha: null, memories: [] };
-        var SEED_MEMORIES = [
-          { id: "seed-first-talk", title: "أول مرة اتكلمنا", date: "2026-08-28", dateLabel: null, note: "البداية كلها كانت كلام — بس كان كلام مختلف، ومن يومها والحكاية ماشية.", photo: null, author: "both", createdAt: "2026-08-28T00:00:00.000Z" },
-          { id: "seed-special-days", title: "أيامنا المميزة", date: null, dateLabel: "كل سنة", note: "٢٠ سبتمبر عيد ميلاد دينا، و٣١ مارس عيد ميلاد إدريس — يومين بنستناهم طول السنة.", photo: null, author: "both", createdAt: "2026-08-28T00:00:00.000Z" }
-        ];
+        var SEED_MEMORIES = [];
 
         var form = document.getElementById("memForm");
         var grid = document.getElementById("memGrid");
@@ -882,7 +864,7 @@
             session.memSha = f.sha;
             try {
               var list = JSON.parse(b64ToText(f.content));
-              session.memories = Array.isArray(list) ? list : [];
+              session.memories = Array.isArray(list) ? list.filter(function(m){ return m && m.id !== "seed-first-talk" && m.id !== "seed-special-days"; }) : [];
             } catch(e){ session.memories = []; }
           });
         }
@@ -1035,16 +1017,11 @@
         function setSetupMode(on){
           setupMode = on;
           setupFields.hidden = !on;
-          setupToggle.textContent = on ? "سجلتوا على الموبايل ده قبل كده؟ دخول بالباسورد بس" : "أول مرة على الموبايل ده؟ الإعداد بالتوكن";
+          setupToggle.textContent = on ? "سجلتوا على الموبايل ده قبل كده؟ دخول بالباسورد بس" : "أول مرة على الموبايل ده؟";
           gateSubmit.textContent = on ? "إعداد ودخول" : "دخول";
           showGateErr("");
         }
-        function updateWhoSubs(){
-          ["idriss", "dina"].forEach(function(u){
-            var el = document.getElementById(u === "idriss" ? "whoSubIdriss" : "whoSubDina");
-            if (el) el.textContent = readLocalEntry(u) ? "مسجل على الموبايل ده" : "محتاج إعداد أول مرة";
-          });
-        }
+        function updateWhoSubs(){ /* name buttons carry no sub-text anymore */ }
         document.querySelectorAll(".who-btn").forEach(function(btn){
           btn.addEventListener("click", function(){
             selectedUser = btn.getAttribute("data-user");
@@ -1069,7 +1046,6 @@
           savePersistedSession();
           return loadMemories().then(function(){
             renderMemories();
-            setSyncNote("الذكريات متزامنة بين الموبايلين — آخر تحديث دلوقتي.");
             enterSite();
           });
         }
@@ -1098,7 +1074,7 @@
             if (!entry){
               setGateBusy(false);
               setSetupMode(true);
-              showGateErr("الموبايل ده لسه متظبطش للحساب ده — سجلوا مرة واحدة بالتوكن من تحت.");
+              showGateErr("الموبايل ده لسه متظبطش للحساب ده — سجلوا مرة واحدة من تحت.");
               return;
             }
             var stage = "decrypt";
@@ -1169,16 +1145,6 @@
           document.body.classList.add("locked");
           window.scrollTo(0, 0);
         });
-        document.getElementById("refreshMemBtn").addEventListener("click", function(){
-          if (!session.token){ setSyncNote("سجلوا الدخول الأول عشان الذكريات تتزامن."); return; }
-          setSyncNote("جاري تحديث الذكريات…");
-          loadMemories().then(function(){
-            renderMemories();
-            setSyncNote("الذكريات متزامنة بين الموبايلين — آخر تحديث دلوقتي.");
-          }, function(){
-            setSyncNote("مش عارفين نحدث دلوقتي — اتأكدوا من النت وجربوا تاني.");
-          });
-        });
         updateWhoSubs();
 
         /* ---------- restore saved session on open (no re-login needed) ---------- */
@@ -1210,10 +1176,8 @@
               session.token = null; session.user = null;
               showGateErr(gateError(errR));
             } else {
-              /* keep the saved session on a transient network problem and open the site;
-                 memories can be refreshed once the connection is back */
+              /* keep the saved session on a transient network problem and open the site */
               renderMemories();
-              setSyncNote("داخلين بجلستكم المحفوظة — مش عارفين نحدّث الذكريات دلوقتي، جربوا «تحديث الذكريات» لما النت يرجع.");
               enterSite();
             }
           });
@@ -1255,7 +1219,6 @@
             form.reset();
             okMsg.textContent = "اتحفظت الذكرى واتزامنت — هتظهر باسم «من " + USER_NAMES[session.user] + "».";
             okMsg.style.display = "block";
-            setSyncNote("الذكريات متزامنة بين الموبايلين — آخر تحديث دلوقتي.");
             var el = grid.querySelector('[data-id="' + id + '"]');
             if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
           }, function(){
